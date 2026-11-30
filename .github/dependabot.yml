@@ -3,8 +3,11 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: monthly
-    open-pull-requests-limit: 5
+      interval: quarterly
+    open-pull-requests-limit: 1
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       actions:
         patterns: ["*"]
@@ -12,8 +15,13 @@ updates:
   - package-ecosystem: pip
     directory: /
     schedule:
-      interval: monthly
-    open-pull-requests-limit: 5
+      interval: quarterly
+    open-pull-requests-limit: 2
+    allow:
+      - dependency-type: production
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
-      python-deps:
-        patterns: ["*"]
+      python-minor-patch:
+        update-types: ["minor", "patch"]
